@@ -1,0 +1,8 @@
+#!/command/with-contenv sh
+# The queue worker, which runs every backup. It stops by itself after a number of jobs, an hour or 128 MB of memory, and
+# s6 starts a new one, so a leak can never build up. It stops after the job it is running, never in the middle of one,
+# unless a job takes longer than its 300 seconds, which the worker then ends.
+cd /app
+
+exec setpriv --reuid=www-data --regid=www-data --init-groups \
+    php artisan queue:work --sleep=3 --memory=128 --max-jobs=100 --max-time=3600 --timeout=300

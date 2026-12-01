@@ -1,0 +1,18 @@
+#!/command/with-contenv sh
+# Runs the scheduled tasks every minute: the scheduler heartbeat, the due backups and the recovery of interrupted ones.
+#
+# Laravel prints "Running [task] ... DONE" for every task every minute, which only fills the log. Those lines and the
+# blank lines between them are dropped here. A task that fails, an exception and any other output are kept.
+#
+# The output goes through a named pipe, so that the scheduler stays the process s6 supervises and the one that gets
+# its stop signal, and can finish the tasks it is running before it ends. The filter ends by itself with it.
+cd /app
+
+output=/run/scheduler-output
+rm -f "$output"
+mkfifo "$output"
+
+grep --line-buffered -vE '^$|^ +[0-9]{4}-[0-9]{2}-[0-9]{2} [0-9:]{8} Running \[.*\] \.+ .*DONE$' < "$output" &
+
+exec setpriv --reuid=www-data --regid=www-data --init-groups \
+    php artisan schedule:work --whisper > "$output" 2>&1

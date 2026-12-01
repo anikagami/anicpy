@@ -1,0 +1,16 @@
+services:
+  anicpy:
+    image: ghcr.io/anikagami/anicpy:latest
+    container_name: anicpy
+    restart: unless-stopped
+    environment:
+      APP_NAME: anicpy
+      APP_URL: ${APP_URL:-http://localhost:8000}
+      # Which reverse proxies to believe about a visitor's address, scheme and host: * (the default), none, or addresses
+      # and networks separated by commas. Set none when visitors reach the container without a proxy, or your proxy's
+      # address when you know it. See .env.example.
+      # TRUSTED_PROXIES: 172.18.0.0/16
+    ports:
+      - "8000:8000"
+    volumes:
+      - /srv/anicpy/storage:/app/storage
