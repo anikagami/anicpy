@@ -45,3 +45,4 @@ yarn-error.log
 
 /build_image.sh
 /docker_upload.sh
+/github_release.sh

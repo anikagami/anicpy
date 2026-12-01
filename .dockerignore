@@ -65,3 +65,4 @@ Dockerfile
 compose*.yaml
 build_image.sh
 docker_upload.sh
+github_release.sh
