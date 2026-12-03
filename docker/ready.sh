@@ -14,7 +14,7 @@ cd /app
 MINIMUM_UPTIME=3
 
 web_is_answering() {
-    curl -fs --max-time 1 http://127.0.0.1:8000/up >/dev/null
+    wget -q -T 1 -O /dev/null http://127.0.0.1:8000/up 2>/dev/null
 }
 
 service_is_running() {

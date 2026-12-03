@@ -1,10 +1,8 @@
 #!/command/with-contenv sh
-# The web server. It runs as www-data, like everything that touches the SQLite files.
+set -e
 cd /app
-
-. /app/docker/status.sh
-status_line "FrankenPHP" "STARTING..."
-/app/docker/ready.sh &
-
-exec setpriv --reuid=www-data --regid=www-data --init-groups \
-    frankenphp run --config /app/docker/Caddyfile --adapter caddyfile
+. docker/status.sh
+status_line "Web server" "STARTING..."
+docker/ready.sh &
+export LOG_LEVEL="${LOG_LEVEL:-info},laravel::request=debug"
+exec s6-setuidgid anicpy /app/anicpy serve --quiet 2>&1

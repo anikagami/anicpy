@@ -1,68 +1,270 @@
 @import 'tailwindcss';
-@import '../../vendor/livewire/flux/dist/flux.css';
+@import 'tw-animate-css';
+@import 'shadcn/tailwind.css';
+@import '@fontsource-variable/inter';
 
-@source '../views';
-@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
-@source '../../vendor/livewire/flux-pro/stubs/**/*.blade.php';
-@source '../../vendor/livewire/flux/stubs/**/*.blade.php';
+@source '../js';
+
+@source not '../../src';
+@source not '../../storage';
+@source not '../../target';
 
 @custom-variant dark (&:where(.dark, .dark *));
 
-@theme {
-    --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
+:root {
+    color-scheme: light;
 
-    --color-accent: var(--color-purple-600);
-    --color-accent-content: var(--color-purple-600);
-    --color-accent-foreground: var(--color-white);
+    --background: oklch(0.985 0.003 285);
+    --foreground: oklch(0.21 0.02 285);
+    --card: oklch(1 0 0);
+    --card-foreground: oklch(0.21 0.02 285);
+    --popover: oklch(1 0 0);
+    --popover-foreground: oklch(0.21 0.02 285);
+    --primary: oklch(0.52 0.24 292);
+    --primary-foreground: oklch(0.99 0 0);
+    --secondary: oklch(0.968 0.006 285);
+    --secondary-foreground: oklch(0.21 0.02 285);
+    --muted: oklch(0.968 0.006 285);
+    --muted-foreground: oklch(0.52 0.02 285);
+    --accent: oklch(0.968 0.006 285);
+    --accent-foreground: oklch(0.21 0.02 285);
+    --destructive: oklch(0.577 0.245 27.325);
+    --success: oklch(0.508 0.118 165.612);
+    --success-foreground: oklch(0.99 0 0);
+    --warning: oklch(0.555 0.163 48.4);
+    --warning-foreground: oklch(0.99 0 0);
+    --info: oklch(0.5 0.134 242.749);
+    --info-foreground: oklch(0.99 0 0);
+    --border: oklch(0.92 0.006 285);
+    --input: oklch(0.92 0.006 285);
+    --ring: oklch(0.62 0.2 292);
+    --chart-1: oklch(0.87 0 0);
+    --chart-2: oklch(0.556 0 0);
+    --chart-3: oklch(0.439 0 0);
+    --chart-4: oklch(0.371 0 0);
+    --chart-5: oklch(0.269 0 0);
+    --radius: 0.625rem;
+    --sidebar: oklch(0.962 0.008 285);
+    --sidebar-foreground: oklch(0.21 0.02 285);
+    --sidebar-primary: oklch(0.52 0.24 292);
+    --sidebar-primary-foreground: oklch(0.99 0 0);
+    --sidebar-accent: oklch(0.95 0.03 292);
+    --sidebar-accent-foreground: oklch(0.52 0.24 292);
+    --sidebar-border: oklch(0.92 0.006 285);
+    --sidebar-ring: oklch(0.62 0.2 292);
 }
 
-@layer theme {
-    .dark {
-        --color-accent: var(--color-purple-500);
-        --color-accent-content: var(--color-purple-400);
-        --color-accent-foreground: var(--color-white);
+.dark {
+    color-scheme: dark;
+
+    --background: oklch(0.16 0.012 285);
+    --foreground: oklch(0.96 0.005 285);
+    --card: oklch(0.205 0.014 285);
+    --card-foreground: oklch(0.96 0.005 285);
+    --popover: oklch(0.205 0.014 285);
+    --popover-foreground: oklch(0.96 0.005 285);
+    --primary: oklch(0.62 0.22 292);
+    --primary-foreground: oklch(0.99 0 0);
+    --secondary: oklch(0.245 0.016 285);
+    --secondary-foreground: oklch(0.96 0.005 285);
+    --muted: oklch(0.245 0.016 285);
+    --muted-foreground: oklch(0.7 0.02 285);
+    --accent: oklch(0.245 0.016 285);
+    --accent-foreground: oklch(0.96 0.005 285);
+    --destructive: oklch(0.704 0.191 22.216);
+    --success: oklch(0.765 0.177 163.223);
+    --success-foreground: oklch(0.16 0.012 285);
+    --warning: oklch(0.828 0.189 84.429);
+    --warning-foreground: oklch(0.16 0.012 285);
+    --info: oklch(0.746 0.16 232.661);
+    --info-foreground: oklch(0.16 0.012 285);
+    --border: oklch(1 0 0 / 10%);
+    --input: oklch(1 0 0 / 15%);
+    --ring: oklch(0.7 0.18 292);
+    --sidebar: oklch(0.125 0.012 285);
+    --sidebar-foreground: oklch(0.96 0.005 285);
+    --sidebar-primary: oklch(0.62 0.22 292);
+    --sidebar-primary-foreground: oklch(0.99 0 0);
+    --sidebar-accent: oklch(0.3 0.08 292);
+    --sidebar-accent-foreground: oklch(0.62 0.22 292);
+    --sidebar-border: oklch(1 0 0 / 10%);
+    --sidebar-ring: oklch(0.7 0.18 292);
+}
+
+@theme inline {
+    --font-sans: 'Inter Variable', sans-serif;
+    --font-heading: var(--font-sans);
+
+    --color-background: var(--background);
+    --color-foreground: var(--foreground);
+    --color-card: var(--card);
+    --color-card-foreground: var(--card-foreground);
+    --color-popover: var(--popover);
+    --color-popover-foreground: var(--popover-foreground);
+    --color-primary: var(--primary);
+    --color-primary-foreground: var(--primary-foreground);
+    --color-secondary: var(--secondary);
+    --color-secondary-foreground: var(--secondary-foreground);
+    --color-muted: var(--muted);
+    --color-muted-foreground: var(--muted-foreground);
+    --color-accent: var(--accent);
+    --color-accent-foreground: var(--accent-foreground);
+    --color-destructive: var(--destructive);
+    --color-success: var(--success);
+    --color-success-foreground: var(--success-foreground);
+    --color-warning: var(--warning);
+    --color-warning-foreground: var(--warning-foreground);
+    --color-info: var(--info);
+    --color-info-foreground: var(--info-foreground);
+    --color-border: var(--border);
+    --color-input: var(--input);
+    --color-ring: var(--ring);
+    --color-chart-1: var(--chart-1);
+    --color-chart-2: var(--chart-2);
+    --color-chart-3: var(--chart-3);
+    --color-chart-4: var(--chart-4);
+    --color-chart-5: var(--chart-5);
+    --color-sidebar: var(--sidebar);
+    --color-sidebar-foreground: var(--sidebar-foreground);
+    --color-sidebar-primary: var(--sidebar-primary);
+    --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+    --color-sidebar-accent: var(--sidebar-accent);
+    --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+    --color-sidebar-border: var(--sidebar-border);
+    --color-sidebar-ring: var(--sidebar-ring);
+    --radius-sm: calc(var(--radius) * 0.6);
+    --radius-md: calc(var(--radius) * 0.8);
+    --radius-lg: var(--radius);
+    --radius-xl: calc(var(--radius) * 1.4);
+    --radius-2xl: calc(var(--radius) * 1.8);
+    --radius-3xl: calc(var(--radius) * 2.2);
+    --radius-4xl: calc(var(--radius) * 2.6);
+}
+
+@property --shimmer-angle {
+    syntax: '<angle>';
+    initial-value: 0deg;
+    inherits: false;
+}
+
+@keyframes shimmer-spin {
+    0% {
+        --shimmer-angle: 0deg;
     }
+    35% {
+        --shimmer-angle: 220deg;
+    }
+    65% {
+        --shimmer-angle: 260deg;
+    }
+    100% {
+        --shimmer-angle: 360deg;
+    }
+}
+
+@keyframes shimmer-in {
+    to {
+        opacity: 1;
+    }
+}
+
+.shimmer-ring {
+    position: relative;
+}
+
+.shimmer-ring::before {
+    content: '';
+    position: absolute;
+    inset: -2px;
+    border-radius: calc(var(--radius-xl) + 2px);
+    background: conic-gradient(
+        from var(--shimmer-angle),
+        transparent 0%,
+        transparent 50%,
+        color-mix(in oklch, var(--primary) 35%, transparent) 72%,
+        var(--primary) 90%,
+        transparent 100%
+    );
+    opacity: 0;
+    animation:
+        shimmer-in 0.6s ease-out forwards,
+        shimmer-spin 4s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .shimmer-ring::before {
+        animation: none;
+        opacity: 1;
+        background: color-mix(in oklch, var(--primary) 50%, transparent);
+    }
+}
+
+@keyframes thumb-pop {
+    0% {
+        transform: scale(0) rotate(-35deg);
+        opacity: 0;
+    }
+    55% {
+        transform: scale(1.35) rotate(14deg);
+        opacity: 1;
+    }
+    80% {
+        transform: scale(0.92) rotate(-6deg);
+    }
+    100% {
+        transform: scale(1) rotate(0);
+        opacity: 1;
+    }
+}
+
+.animate-thumb-pop {
+    animation: thumb-pop 0.55s ease-out both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .animate-thumb-pop {
+        animation: none;
+        opacity: 1;
+    }
+}
+
+/* A row's title is a plain button: the shared Button component would repeat its long class list on every row. */
+@utility entry-title {
+    @apply rounded-md text-left text-sm font-medium text-foreground underline-offset-4 hover:underline;
+}
+
+/* The external-link icon drawn as a mask of the current color, so a long list carries no SVG per row. */
+@utility icon-external-link {
+    background-color: currentColor;
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M15 3h6v6'/%3E%3Cpath d='M10 14 21 3'/%3E%3Cpath d='M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6'/%3E%3C/svg%3E")
+        center / contain no-repeat;
 }
 
 @layer base {
-
     html {
-        @apply scrollbar-gutter-stable;
+        @apply scrollbar-gutter-stable font-sans;
     }
 
-    *,
-    ::after,
-    ::before,
-    ::backdrop,
-    ::file-selector-button {
-        border-color: var(--color-zinc-200, currentColor);
+    body {
+        @apply antialiased bg-background text-foreground;
     }
 
     button:not(:disabled),
     [role='button']:not(:disabled),
-    input:is([type='button'], [type='submit'], [type='reset']):not(:disabled),
-    ui-radio:not([disabled]),
-    ui-checkbox:not([disabled]),
-    ui-switch:not([disabled]),
     summary {
-        cursor: pointer;
+        @apply cursor-pointer;
+    }
+
+    :focus-visible {
+        @apply outline-2 outline-offset-2 outline-ring;
+    }
+
+    * {
+        @apply border-border outline-ring/50;
+    }
+
+    .theme-switching,
+    .theme-switching * {
+        transition: none !important;
     }
 }
-
-[data-flux-field]:not(ui-radio, ui-checkbox) {
-    @apply grid gap-2;
-}
-
-[data-flux-label] {
-    @apply  !mb-0 !leading-tight;
-}
-
-input:focus[data-flux-control],
-textarea:focus[data-flux-control],
-select:focus[data-flux-control] {
-    @apply outline-hidden ring-2 ring-accent ring-offset-2 ring-offset-accent-foreground;
-}
-
-/* \[:where(&)\]:size-4 {
-    @apply size-4;
-} */

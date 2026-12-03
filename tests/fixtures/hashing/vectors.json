@@ -1,0 +1,723 @@
+{
+    "anica_anime": {
+        "provider": "anica",
+        "media_type": "anime",
+        "entries": [
+            {
+                "provider_media_id": "10",
+                "title": "Ten / Zehn",
+                "fields": {
+                    "title_english": "Ten",
+                    "title_japanese": "テン",
+                    "type": "tv",
+                    "airing_status": "finished",
+                    "is_nsfw": false,
+                    "anilist_id": 10,
+                    "myanimelist_id": "",
+                    "episodes_total": 12,
+                    "reported_episode_count": "12",
+                    "status": "completed",
+                    "score": 8,
+                    "episodes_watched": 12,
+                    "started_at": "2026-01-31",
+                    "completed_at": "2026-02-28",
+                    "watched_episode_numbers": [
+                        3,
+                        1,
+                        2,
+                        10
+                    ],
+                    "note": {
+                        "body": "Line one\nline \"two\" \u2028",
+                        "updated_at": "2026-11-27T08:53:35.578000Z"
+                    },
+                    "reminder": {
+                        "remind_at": "2026-12-01T09:00:00.000000Z",
+                        "when_finished": 1
+                    }
+                }
+            },
+            {
+                "provider_media_id": "9",
+                "title": "Nine",
+                "fields": {
+                    "status": "watching",
+                    "score": "7.5",
+                    "episodes_watched": 3,
+                    "watched_episode_numbers": [],
+                    "note": {
+                        "body": "",
+                        "updated_at": null
+                    }
+                }
+            },
+            {
+                "provider_media_id": "1",
+                "title": "カウボーイビバップ",
+                "fields": {
+                    "title_english": "Cowboy Bebop",
+                    "type": "tv",
+                    "is_nsfw": null,
+                    "status": "dropped",
+                    "score": "8.00",
+                    "started_at": "2024-02-29",
+                    "watched_episode_numbers": [
+                        2,
+                        1
+                    ],
+                    "note": {
+                        "body": null,
+                        "updated_at": "2026-01-01T00:00:00Z"
+                    },
+                    "reminder": {
+                        "remind_at": null,
+                        "when_finished": false
+                    }
+                }
+            }
+        ],
+        "normalized": [
+            {
+                "title_english": "Cowboy Bebop",
+                "title_japanese": null,
+                "type": "tv",
+                "airing_status": null,
+                "is_nsfw": null,
+                "anilist_id": null,
+                "myanimelist_id": null,
+                "episodes_total": null,
+                "reported_episode_count": null,
+                "status": "dropped",
+                "score": "8.00",
+                "episodes_watched": 0,
+                "started_at": "2024-02-29",
+                "completed_at": null,
+                "watched_episode_numbers": [
+                    1,
+                    2
+                ],
+                "note": {
+                    "body": null,
+                    "updated_at": "2026-01-01T00:00:00Z"
+                },
+                "reminder": {
+                    "remind_at": null,
+                    "when_finished": false
+                }
+            },
+            {
+                "title_english": "Ten",
+                "title_japanese": "テン",
+                "type": "tv",
+                "airing_status": "finished",
+                "is_nsfw": false,
+                "anilist_id": "10",
+                "myanimelist_id": null,
+                "episodes_total": 12,
+                "reported_episode_count": 12,
+                "status": "completed",
+                "score": "8.00",
+                "episodes_watched": 12,
+                "started_at": "2026-01-31",
+                "completed_at": "2026-02-28",
+                "watched_episode_numbers": [
+                    1,
+                    2,
+                    3,
+                    10
+                ],
+                "note": {
+                    "body": "Line one\nline \"two\" \u2028",
+                    "updated_at": "2026-11-27T08:53:35.578000Z"
+                },
+                "reminder": {
+                    "remind_at": "2026-12-01T09:00:00.000000Z",
+                    "when_finished": true
+                }
+            },
+            {
+                "title_english": null,
+                "title_japanese": null,
+                "type": null,
+                "airing_status": null,
+                "is_nsfw": null,
+                "anilist_id": null,
+                "myanimelist_id": null,
+                "episodes_total": null,
+                "reported_episode_count": null,
+                "status": "watching",
+                "score": "7.50",
+                "episodes_watched": 3,
+                "started_at": null,
+                "completed_at": null,
+                "watched_episode_numbers": [],
+                "note": null,
+                "reminder": null
+            }
+        ],
+        "entry_hashes": {
+            "1": "9da4a58ee950cfbdae1d7b5a85a1979b8a2c9e92b2fd408e956e1cd4614aec4e",
+            "10": "df35b918ff5d937c20e2026ccc9c15921ec991508a829cf5c9b27de62d147ee1",
+            "9": "779ef4081eeca4630803f9fc0adf4a5760d1a748f4557be30c1a5b8261b0720a"
+        },
+        "content_hash": "e6b167b4ad249bc4db287e7be1f9d00f365655bd69196525654e7c5bd833156d",
+        "snapshot": "{\n    \"schema_version\": 3,\n    \"provider\": \"anica\",\n    \"media_type\": \"anime\",\n    \"account_id\": \"1\",\n    \"username\": \"demo\",\n    \"backup_version\": 1,\n    \"created_at\": \"2026-12-02T10:00:00Z\",\n    \"content_hash\": \"e6b167b4ad249bc4db287e7be1f9d00f365655bd69196525654e7c5bd833156d\",\n    \"hash_format_version\": 3,\n    \"entry_count\": 3,\n    \"change_summary\": {\n        \"added\": 3,\n        \"removed\": 0,\n        \"updated\": 0\n    },\n    \"animelist\": [\n        {\n            \"provider_anime_id\": \"1\",\n            \"title\": \"カウボーイビバップ\",\n            \"title_english\": \"Cowboy Bebop\",\n            \"title_japanese\": null,\n            \"type\": \"tv\",\n            \"airing_status\": null,\n            \"is_nsfw\": null,\n            \"anilist_id\": null,\n            \"myanimelist_id\": null,\n            \"episodes_total\": null,\n            \"reported_episode_count\": null,\n            \"status\": \"dropped\",\n            \"score\": \"8.00\",\n            \"episodes_watched\": 0,\n            \"started_at\": \"2024-02-29\",\n            \"completed_at\": null,\n            \"watched_episode_numbers\": [\n                1,\n                2\n            ],\n            \"note\": {\n                \"body\": null,\n                \"updated_at\": \"2026-01-01T00:00:00Z\"\n            },\n            \"reminder\": {\n                \"remind_at\": null,\n                \"when_finished\": false\n            }\n        },\n        {\n            \"provider_anime_id\": \"10\",\n            \"title\": \"Ten / Zehn\",\n            \"title_english\": \"Ten\",\n            \"title_japanese\": \"テン\",\n            \"type\": \"tv\",\n            \"airing_status\": \"finished\",\n            \"is_nsfw\": false,\n            \"anilist_id\": \"10\",\n            \"myanimelist_id\": null,\n            \"episodes_total\": 12,\n            \"reported_episode_count\": 12,\n            \"status\": \"completed\",\n            \"score\": \"8.00\",\n            \"episodes_watched\": 12,\n            \"started_at\": \"2026-01-31\",\n            \"completed_at\": \"2026-02-28\",\n            \"watched_episode_numbers\": [\n                1,\n                2,\n                3,\n                10\n            ],\n            \"note\": {\n                \"body\": \"Line one\\nline \\\"two\\\" \\u2028\",\n                \"updated_at\": \"2026-11-27T08:53:35.578000Z\"\n            },\n            \"reminder\": {\n                \"remind_at\": \"2026-12-01T09:00:00.000000Z\",\n                \"when_finished\": true\n            }\n        },\n        {\n            \"provider_anime_id\": \"9\",\n            \"title\": \"Nine\",\n            \"title_english\": null,\n            \"title_japanese\": null,\n            \"type\": null,\n            \"airing_status\": null,\n            \"is_nsfw\": null,\n            \"anilist_id\": null,\n            \"myanimelist_id\": null,\n            \"episodes_total\": null,\n            \"reported_episode_count\": null,\n            \"status\": \"watching\",\n            \"score\": \"7.50\",\n            \"episodes_watched\": 3,\n            \"started_at\": null,\n            \"completed_at\": null,\n            \"watched_episode_numbers\": [],\n            \"note\": null,\n            \"reminder\": null\n        }\n    ]\n}"
+    },
+    "mal_anime": {
+        "provider": "mal",
+        "media_type": "anime",
+        "entries": [
+            {
+                "provider_media_id": "21",
+                "title": "One Piece",
+                "fields": {
+                    "alternative_titles": {
+                        "synonyms": [
+                            "OP",
+                            "",
+                            "Wan Pīsu"
+                        ],
+                        "en": "One Piece",
+                        "ja": "ワンピース"
+                    },
+                    "media_type": "tv",
+                    "num_episodes": 0,
+                    "nsfw": "white",
+                    "status": "watching",
+                    "score": 0,
+                    "num_episodes_watched": 1100,
+                    "is_rewatching": false,
+                    "num_times_rewatched": 0,
+                    "priority": 1,
+                    "rewatch_value": 5,
+                    "tags": [
+                        "zeta",
+                        "alpha",
+                        "Beta"
+                    ],
+                    "comments": "Sail on / forever",
+                    "start_date": "1999-10",
+                    "finish_date": null,
+                    "updated_at": "2026-11-01T10:00:00+00:00"
+                }
+            },
+            {
+                "provider_media_id": "5",
+                "title": "Cowboy Bebop",
+                "fields": {
+                    "alternative_titles": null,
+                    "media_type": "tv",
+                    "num_episodes": 26,
+                    "nsfw": "white",
+                    "status": "completed",
+                    "score": 10,
+                    "num_episodes_watched": 26,
+                    "tags": [],
+                    "comments": "",
+                    "start_date": "2017",
+                    "finish_date": "2017-05-01",
+                    "updated_at": "2026-01-01T00:00:00+00:00"
+                }
+            },
+            {
+                "provider_media_id": "100",
+                "title": "Empty list entry",
+                "fields": {
+                    "status": "plan_to_watch"
+                }
+            }
+        ],
+        "normalized": [
+            {
+                "alternative_titles": null,
+                "media_type": null,
+                "num_episodes": null,
+                "nsfw": null,
+                "status": "plan_to_watch",
+                "score": null,
+                "num_episodes_watched": 0,
+                "is_rewatching": null,
+                "num_times_rewatched": null,
+                "priority": null,
+                "rewatch_value": null,
+                "tags": [],
+                "comments": null,
+                "start_date": null,
+                "finish_date": null,
+                "updated_at": null
+            },
+            {
+                "alternative_titles": {
+                    "synonyms": [
+                        "OP",
+                        "Wan Pīsu"
+                    ],
+                    "en": "One Piece",
+                    "ja": "ワンピース"
+                },
+                "media_type": "tv",
+                "num_episodes": null,
+                "nsfw": "white",
+                "status": "watching",
+                "score": null,
+                "num_episodes_watched": 1100,
+                "is_rewatching": false,
+                "num_times_rewatched": 0,
+                "priority": 1,
+                "rewatch_value": 5,
+                "tags": [
+                    "Beta",
+                    "alpha",
+                    "zeta"
+                ],
+                "comments": "Sail on / forever",
+                "start_date": "1999-10",
+                "finish_date": null,
+                "updated_at": "2026-11-01T10:00:00+00:00"
+            },
+            {
+                "alternative_titles": null,
+                "media_type": "tv",
+                "num_episodes": 26,
+                "nsfw": "white",
+                "status": "completed",
+                "score": 10,
+                "num_episodes_watched": 26,
+                "is_rewatching": null,
+                "num_times_rewatched": null,
+                "priority": null,
+                "rewatch_value": null,
+                "tags": [],
+                "comments": null,
+                "start_date": "2017",
+                "finish_date": "2017-05-01",
+                "updated_at": "2026-01-01T00:00:00+00:00"
+            }
+        ],
+        "entry_hashes": {
+            "100": "4240a770003e61e01b634a79816ba2e579bee6457a38d5859cb3a97ef0b14e30",
+            "21": "42a25f577828b90d7be093f0bb1dd2be691dea7b2532b105cc7c17fc5d77044c",
+            "5": "5a57723406420f5fad1f755c8319adc7811a12c0a02958ad70bc3aa3f6a45f71"
+        },
+        "content_hash": "660e819d30509e574d4ff2ebb3c1c7cdcdcaef0f8c8517db38c252b2514654af",
+        "snapshot": "{\n    \"schema_version\": 3,\n    \"provider\": \"mal\",\n    \"media_type\": \"anime\",\n    \"account_id\": \"1\",\n    \"username\": \"demo\",\n    \"backup_version\": 1,\n    \"created_at\": \"2026-12-02T10:00:00Z\",\n    \"content_hash\": \"660e819d30509e574d4ff2ebb3c1c7cdcdcaef0f8c8517db38c252b2514654af\",\n    \"hash_format_version\": 3,\n    \"entry_count\": 3,\n    \"change_summary\": {\n        \"added\": 3,\n        \"removed\": 0,\n        \"updated\": 0\n    },\n    \"animelist\": [\n        {\n            \"provider_anime_id\": \"100\",\n            \"title\": \"Empty list entry\",\n            \"alternative_titles\": null,\n            \"media_type\": null,\n            \"num_episodes\": null,\n            \"nsfw\": null,\n            \"status\": \"plan_to_watch\",\n            \"score\": null,\n            \"num_episodes_watched\": 0,\n            \"is_rewatching\": null,\n            \"num_times_rewatched\": null,\n            \"priority\": null,\n            \"rewatch_value\": null,\n            \"tags\": [],\n            \"comments\": null,\n            \"start_date\": null,\n            \"finish_date\": null,\n            \"updated_at\": null\n        },\n        {\n            \"provider_anime_id\": \"21\",\n            \"title\": \"One Piece\",\n            \"alternative_titles\": {\n                \"synonyms\": [\n                    \"OP\",\n                    \"Wan Pīsu\"\n                ],\n                \"en\": \"One Piece\",\n                \"ja\": \"ワンピース\"\n            },\n            \"media_type\": \"tv\",\n            \"num_episodes\": null,\n            \"nsfw\": \"white\",\n            \"status\": \"watching\",\n            \"score\": null,\n            \"num_episodes_watched\": 1100,\n            \"is_rewatching\": false,\n            \"num_times_rewatched\": 0,\n            \"priority\": 1,\n            \"rewatch_value\": 5,\n            \"tags\": [\n                \"Beta\",\n                \"alpha\",\n                \"zeta\"\n            ],\n            \"comments\": \"Sail on / forever\",\n            \"start_date\": \"1999-10\",\n            \"finish_date\": null,\n            \"updated_at\": \"2026-11-01T10:00:00+00:00\"\n        },\n        {\n            \"provider_anime_id\": \"5\",\n            \"title\": \"Cowboy Bebop\",\n            \"alternative_titles\": null,\n            \"media_type\": \"tv\",\n            \"num_episodes\": 26,\n            \"nsfw\": \"white\",\n            \"status\": \"completed\",\n            \"score\": 10,\n            \"num_episodes_watched\": 26,\n            \"is_rewatching\": null,\n            \"num_times_rewatched\": null,\n            \"priority\": null,\n            \"rewatch_value\": null,\n            \"tags\": [],\n            \"comments\": null,\n            \"start_date\": \"2017\",\n            \"finish_date\": \"2017-05-01\",\n            \"updated_at\": \"2026-01-01T00:00:00+00:00\"\n        }\n    ]\n}"
+    },
+    "mal_manga": {
+        "provider": "mal",
+        "media_type": "manga",
+        "entries": [
+            {
+                "provider_media_id": "2",
+                "title": "Berserk",
+                "fields": {
+                    "alternative_titles": {
+                        "synonyms": [],
+                        "en": "Berserk",
+                        "ja": "ベルセルク"
+                    },
+                    "media_type": "manga",
+                    "num_volumes": 41,
+                    "num_chapters": 0,
+                    "nsfw": "black",
+                    "status": "reading",
+                    "score": 9,
+                    "num_volumes_read": 12,
+                    "num_chapters_read": 100,
+                    "is_rereading": true,
+                    "num_times_reread": 2,
+                    "priority": 2,
+                    "reread_value": 4,
+                    "tags": [
+                        "dark",
+                        "classic"
+                    ],
+                    "comments": "Brand",
+                    "start_date": "2020-01-15",
+                    "finish_date": null,
+                    "updated_at": "2026-10-10T10:10:10+00:00"
+                }
+            },
+            {
+                "provider_media_id": "11",
+                "title": "Vagabond",
+                "fields": {
+                    "status": "on_hold",
+                    "score": 0,
+                    "tags": [
+                        "b",
+                        "a"
+                    ],
+                    "start_date": "2019-06"
+                }
+            }
+        ],
+        "normalized": [
+            {
+                "alternative_titles": null,
+                "media_type": null,
+                "num_volumes": null,
+                "num_chapters": null,
+                "nsfw": null,
+                "status": "on_hold",
+                "score": null,
+                "num_volumes_read": 0,
+                "num_chapters_read": 0,
+                "is_rereading": null,
+                "num_times_reread": null,
+                "priority": null,
+                "reread_value": null,
+                "tags": [
+                    "a",
+                    "b"
+                ],
+                "comments": null,
+                "start_date": "2019-06",
+                "finish_date": null,
+                "updated_at": null
+            },
+            {
+                "alternative_titles": {
+                    "synonyms": [],
+                    "en": "Berserk",
+                    "ja": "ベルセルク"
+                },
+                "media_type": "manga",
+                "num_volumes": 41,
+                "num_chapters": null,
+                "nsfw": "black",
+                "status": "reading",
+                "score": 9,
+                "num_volumes_read": 12,
+                "num_chapters_read": 100,
+                "is_rereading": true,
+                "num_times_reread": 2,
+                "priority": 2,
+                "reread_value": 4,
+                "tags": [
+                    "classic",
+                    "dark"
+                ],
+                "comments": "Brand",
+                "start_date": "2020-01-15",
+                "finish_date": null,
+                "updated_at": "2026-10-10T10:10:10+00:00"
+            }
+        ],
+        "entry_hashes": {
+            "11": "85c3e142ad39b68e15e589583fe3ae5c7d18b18c1597290b3acdadfdff7513b0",
+            "2": "d6ac2a0cc8a5844f4e5d9287d1ccf29a027d015a4d6a3786a0b8700032404eee"
+        },
+        "content_hash": "a4d3337c1b6fb531e9fe09020e846b8b311aac038e54e02b3c11529775975993",
+        "snapshot": "{\n    \"schema_version\": 3,\n    \"provider\": \"mal\",\n    \"media_type\": \"manga\",\n    \"account_id\": \"1\",\n    \"username\": \"demo\",\n    \"backup_version\": 1,\n    \"created_at\": \"2026-12-02T10:00:00Z\",\n    \"content_hash\": \"a4d3337c1b6fb531e9fe09020e846b8b311aac038e54e02b3c11529775975993\",\n    \"hash_format_version\": 3,\n    \"entry_count\": 2,\n    \"change_summary\": {\n        \"added\": 2,\n        \"removed\": 0,\n        \"updated\": 0\n    },\n    \"mangalist\": [\n        {\n            \"provider_manga_id\": \"11\",\n            \"title\": \"Vagabond\",\n            \"alternative_titles\": null,\n            \"media_type\": null,\n            \"num_volumes\": null,\n            \"num_chapters\": null,\n            \"nsfw\": null,\n            \"status\": \"on_hold\",\n            \"score\": null,\n            \"num_volumes_read\": 0,\n            \"num_chapters_read\": 0,\n            \"is_rereading\": null,\n            \"num_times_reread\": null,\n            \"priority\": null,\n            \"reread_value\": null,\n            \"tags\": [\n                \"a\",\n                \"b\"\n            ],\n            \"comments\": null,\n            \"start_date\": \"2019-06\",\n            \"finish_date\": null,\n            \"updated_at\": null\n        },\n        {\n            \"provider_manga_id\": \"2\",\n            \"title\": \"Berserk\",\n            \"alternative_titles\": {\n                \"synonyms\": [],\n                \"en\": \"Berserk\",\n                \"ja\": \"ベルセルク\"\n            },\n            \"media_type\": \"manga\",\n            \"num_volumes\": 41,\n            \"num_chapters\": null,\n            \"nsfw\": \"black\",\n            \"status\": \"reading\",\n            \"score\": 9,\n            \"num_volumes_read\": 12,\n            \"num_chapters_read\": 100,\n            \"is_rereading\": true,\n            \"num_times_reread\": 2,\n            \"priority\": 2,\n            \"reread_value\": 4,\n            \"tags\": [\n                \"classic\",\n                \"dark\"\n            ],\n            \"comments\": \"Brand\",\n            \"start_date\": \"2020-01-15\",\n            \"finish_date\": null,\n            \"updated_at\": \"2026-10-10T10:10:10+00:00\"\n        }\n    ]\n}"
+    },
+    "anilist_anime": {
+        "provider": "anilist",
+        "media_type": "anime",
+        "entries": [
+            {
+                "provider_media_id": "154587",
+                "title": "Sousou no Frieren",
+                "fields": {
+                    "titles": {
+                        "romaji": "Sousou no Frieren",
+                        "english": "Frieren: Beyond Journey's End",
+                        "native": "葬送のフリーレン"
+                    },
+                    "synonyms": [
+                        "Frieren",
+                        "",
+                        "Sōsō no Furīren"
+                    ],
+                    "format": "TV",
+                    "episodes": 28,
+                    "idMal": 52991,
+                    "isAdult": false,
+                    "status": "CURRENT",
+                    "score": 85.0,
+                    "progress": 14,
+                    "repeat": 0,
+                    "priority": 0,
+                    "private": false,
+                    "hiddenFromStatusLists": false,
+                    "advancedScores": {
+                        "Story": 90,
+                        "Characters": 80.456,
+                        "Visuals": 0
+                    },
+                    "notes": "Slow & lovely / 100%",
+                    "startedAt": "2023-09",
+                    "completedAt": null,
+                    "createdAt": "2023-09-30T12:00:00+00:00",
+                    "updatedAt": "2024-01-05T08:30:00+00:00"
+                }
+            },
+            {
+                "provider_media_id": "1",
+                "title": "Cowboy Bebop",
+                "fields": {
+                    "titles": {
+                        "romaji": "Cowboy Bebop",
+                        "english": null,
+                        "native": "カウボーイビバップ"
+                    },
+                    "synonyms": [],
+                    "format": "TV",
+                    "episodes": 26,
+                    "idMal": 1,
+                    "isAdult": false,
+                    "status": "COMPLETED",
+                    "score": 92.5,
+                    "progress": 26,
+                    "repeat": 1,
+                    "priority": 3,
+                    "private": true,
+                    "hiddenFromStatusLists": true,
+                    "advancedScores": {
+                        "Story": 0
+                    },
+                    "notes": null,
+                    "startedAt": "1998-04-03",
+                    "completedAt": "2020-01-01",
+                    "createdAt": "2020-01-01T00:00:00+00:00",
+                    "updatedAt": "2020-01-02T00:00:00+00:00"
+                }
+            },
+            {
+                "provider_media_id": "20",
+                "title": "Unscored",
+                "fields": {
+                    "status": "PLANNING",
+                    "score": 0,
+                    "progress": 0
+                }
+            }
+        ],
+        "normalized": [
+            {
+                "titles": {
+                    "romaji": "Cowboy Bebop",
+                    "english": null,
+                    "native": "カウボーイビバップ"
+                },
+                "synonyms": [],
+                "format": "TV",
+                "episodes": 26,
+                "idMal": 1,
+                "isAdult": false,
+                "status": "COMPLETED",
+                "score": 92.5,
+                "progress": 26,
+                "repeat": 1,
+                "priority": 3,
+                "private": true,
+                "hiddenFromStatusLists": true,
+                "advancedScores": null,
+                "notes": null,
+                "startedAt": "1998-04-03",
+                "completedAt": "2020-01-01",
+                "createdAt": "2020-01-01T00:00:00+00:00",
+                "updatedAt": "2020-01-02T00:00:00+00:00"
+            },
+            {
+                "titles": {
+                    "romaji": "Sousou no Frieren",
+                    "english": "Frieren: Beyond Journey's End",
+                    "native": "葬送のフリーレン"
+                },
+                "synonyms": [
+                    "Frieren",
+                    "Sōsō no Furīren"
+                ],
+                "format": "TV",
+                "episodes": 28,
+                "idMal": 52991,
+                "isAdult": false,
+                "status": "CURRENT",
+                "score": 85.0,
+                "progress": 14,
+                "repeat": 0,
+                "priority": 0,
+                "private": false,
+                "hiddenFromStatusLists": false,
+                "advancedScores": {
+                    "Characters": 80.46,
+                    "Story": 90.0
+                },
+                "notes": "Slow & lovely / 100%",
+                "startedAt": "2023-09",
+                "completedAt": null,
+                "createdAt": "2023-09-30T12:00:00+00:00",
+                "updatedAt": "2024-01-05T08:30:00+00:00"
+            },
+            {
+                "titles": {
+                    "romaji": null,
+                    "english": null,
+                    "native": null
+                },
+                "synonyms": [],
+                "format": null,
+                "episodes": null,
+                "idMal": null,
+                "isAdult": null,
+                "status": "PLANNING",
+                "score": null,
+                "progress": 0,
+                "repeat": null,
+                "priority": null,
+                "private": null,
+                "hiddenFromStatusLists": null,
+                "advancedScores": null,
+                "notes": null,
+                "startedAt": null,
+                "completedAt": null,
+                "createdAt": null,
+                "updatedAt": null
+            }
+        ],
+        "entry_hashes": {
+            "1": "1322d2bd4b2e86adc20f654a9bafb0170d7f59715633826a756498bcf1e3b734",
+            "154587": "0810a96171782aef47f4ab7fcd8b2ae8951e363094cc991d050b4d4e0db37e9c",
+            "20": "5dead135fa67908192921793d5ab385faf009075a7c2cf41cc2fcbf90ef413e6"
+        },
+        "content_hash": "2b5449a1eb23e91c28868fbc2eafa7a9eae988c142e6c7f145fbebdc12cea869",
+        "snapshot": "{\n    \"schema_version\": 3,\n    \"provider\": \"anilist\",\n    \"media_type\": \"anime\",\n    \"account_id\": \"1\",\n    \"username\": \"demo\",\n    \"backup_version\": 1,\n    \"created_at\": \"2026-12-02T10:00:00Z\",\n    \"content_hash\": \"2b5449a1eb23e91c28868fbc2eafa7a9eae988c142e6c7f145fbebdc12cea869\",\n    \"hash_format_version\": 3,\n    \"entry_count\": 3,\n    \"change_summary\": {\n        \"added\": 3,\n        \"removed\": 0,\n        \"updated\": 0\n    },\n    \"animelist\": [\n        {\n            \"provider_anime_id\": \"1\",\n            \"title\": \"Cowboy Bebop\",\n            \"titles\": {\n                \"romaji\": \"Cowboy Bebop\",\n                \"english\": null,\n                \"native\": \"カウボーイビバップ\"\n            },\n            \"synonyms\": [],\n            \"format\": \"TV\",\n            \"episodes\": 26,\n            \"idMal\": 1,\n            \"isAdult\": false,\n            \"status\": \"COMPLETED\",\n            \"score\": 92.5,\n            \"progress\": 26,\n            \"repeat\": 1,\n            \"priority\": 3,\n            \"private\": true,\n            \"hiddenFromStatusLists\": true,\n            \"advancedScores\": null,\n            \"notes\": null,\n            \"startedAt\": \"1998-04-03\",\n            \"completedAt\": \"2020-01-01\",\n            \"createdAt\": \"2020-01-01T00:00:00+00:00\",\n            \"updatedAt\": \"2020-01-02T00:00:00+00:00\"\n        },\n        {\n            \"provider_anime_id\": \"154587\",\n            \"title\": \"Sousou no Frieren\",\n            \"titles\": {\n                \"romaji\": \"Sousou no Frieren\",\n                \"english\": \"Frieren: Beyond Journey's End\",\n                \"native\": \"葬送のフリーレン\"\n            },\n            \"synonyms\": [\n                \"Frieren\",\n                \"Sōsō no Furīren\"\n            ],\n            \"format\": \"TV\",\n            \"episodes\": 28,\n            \"idMal\": 52991,\n            \"isAdult\": false,\n            \"status\": \"CURRENT\",\n            \"score\": 85,\n            \"progress\": 14,\n            \"repeat\": 0,\n            \"priority\": 0,\n            \"private\": false,\n            \"hiddenFromStatusLists\": false,\n            \"advancedScores\": {\n                \"Characters\": 80.46,\n                \"Story\": 90\n            },\n            \"notes\": \"Slow & lovely / 100%\",\n            \"startedAt\": \"2023-09\",\n            \"completedAt\": null,\n            \"createdAt\": \"2023-09-30T12:00:00+00:00\",\n            \"updatedAt\": \"2024-01-05T08:30:00+00:00\"\n        },\n        {\n            \"provider_anime_id\": \"20\",\n            \"title\": \"Unscored\",\n            \"titles\": {\n                \"romaji\": null,\n                \"english\": null,\n                \"native\": null\n            },\n            \"synonyms\": [],\n            \"format\": null,\n            \"episodes\": null,\n            \"idMal\": null,\n            \"isAdult\": null,\n            \"status\": \"PLANNING\",\n            \"score\": null,\n            \"progress\": 0,\n            \"repeat\": null,\n            \"priority\": null,\n            \"private\": null,\n            \"hiddenFromStatusLists\": null,\n            \"advancedScores\": null,\n            \"notes\": null,\n            \"startedAt\": null,\n            \"completedAt\": null,\n            \"createdAt\": null,\n            \"updatedAt\": null\n        }\n    ]\n}"
+    },
+    "anilist_manga": {
+        "provider": "anilist",
+        "media_type": "manga",
+        "entries": [
+            {
+                "provider_media_id": "30002",
+                "title": "Berserk",
+                "fields": {
+                    "titles": {
+                        "romaji": "Berserk",
+                        "english": "Berserk",
+                        "native": "ベルセルク"
+                    },
+                    "synonyms": [
+                        "Berserk of Gluttony"
+                    ],
+                    "format": "MANGA",
+                    "chapters": 375,
+                    "volumes": 41,
+                    "idMal": 2,
+                    "isAdult": true,
+                    "status": "REPEATING",
+                    "score": 100,
+                    "progress": 120,
+                    "progressVolumes": 12,
+                    "repeat": 2,
+                    "priority": 1,
+                    "private": false,
+                    "hiddenFromStatusLists": false,
+                    "customLists": {
+                        "Favourites": true,
+                        "Dark": true,
+                        "Skipped": false
+                    },
+                    "advancedScores": {
+                        "Art": 100.0,
+                        "Story": 99.999
+                    },
+                    "notes": "Struggle",
+                    "startedAt": "2021",
+                    "completedAt": null,
+                    "createdAt": "2021-02-03T04:05:06+00:00",
+                    "updatedAt": "2022-02-03T04:05:06+00:00"
+                }
+            },
+            {
+                "provider_media_id": "8",
+                "title": "Plain",
+                "fields": {
+                    "status": "PAUSED",
+                    "score": 7.126,
+                    "progress": 3,
+                    "progressVolumes": 1,
+                    "customLists": [
+                        "Zed",
+                        "Alpha",
+                        "Zed"
+                    ]
+                }
+            }
+        ],
+        "normalized": [
+            {
+                "titles": {
+                    "romaji": "Berserk",
+                    "english": "Berserk",
+                    "native": "ベルセルク"
+                },
+                "synonyms": [
+                    "Berserk of Gluttony"
+                ],
+                "format": "MANGA",
+                "chapters": 375,
+                "volumes": 41,
+                "idMal": 2,
+                "isAdult": true,
+                "status": "REPEATING",
+                "score": 100.0,
+                "progress": 120,
+                "progressVolumes": 12,
+                "repeat": 2,
+                "priority": 1,
+                "private": false,
+                "hiddenFromStatusLists": false,
+                "customLists": [
+                    "Dark",
+                    "Favourites"
+                ],
+                "advancedScores": {
+                    "Art": 100.0,
+                    "Story": 100.0
+                },
+                "notes": "Struggle",
+                "startedAt": "2021",
+                "completedAt": null,
+                "createdAt": "2021-02-03T04:05:06+00:00",
+                "updatedAt": "2022-02-03T04:05:06+00:00"
+            },
+            {
+                "titles": {
+                    "romaji": null,
+                    "english": null,
+                    "native": null
+                },
+                "synonyms": [],
+                "format": null,
+                "chapters": null,
+                "volumes": null,
+                "idMal": null,
+                "isAdult": null,
+                "status": "PAUSED",
+                "score": 7.13,
+                "progress": 3,
+                "progressVolumes": 1,
+                "repeat": null,
+                "priority": null,
+                "private": null,
+                "hiddenFromStatusLists": null,
+                "customLists": [
+                    "Alpha",
+                    "Zed"
+                ],
+                "advancedScores": null,
+                "notes": null,
+                "startedAt": null,
+                "completedAt": null,
+                "createdAt": null,
+                "updatedAt": null
+            }
+        ],
+        "entry_hashes": {
+            "30002": "88fc5f0d163e6deaf5572d5092ef61e6e726052b1c7fa03a671d6f5750eec6de",
+            "8": "850f3dc21fcc0d5fa4990b28ad78a13b62cefc06c40c685cdb66f91ae5362363"
+        },
+        "content_hash": "57be3a72c40241f3540574e04a507d0e13f35345e6f3f3ac7ab3c8cc5e41f4ec",
+        "snapshot": "{\n    \"schema_version\": 3,\n    \"provider\": \"anilist\",\n    \"media_type\": \"manga\",\n    \"account_id\": \"1\",\n    \"username\": \"demo\",\n    \"backup_version\": 1,\n    \"created_at\": \"2026-12-02T10:00:00Z\",\n    \"content_hash\": \"57be3a72c40241f3540574e04a507d0e13f35345e6f3f3ac7ab3c8cc5e41f4ec\",\n    \"hash_format_version\": 3,\n    \"entry_count\": 2,\n    \"change_summary\": {\n        \"added\": 2,\n        \"removed\": 0,\n        \"updated\": 0\n    },\n    \"mangalist\": [\n        {\n            \"provider_manga_id\": \"30002\",\n            \"title\": \"Berserk\",\n            \"titles\": {\n                \"romaji\": \"Berserk\",\n                \"english\": \"Berserk\",\n                \"native\": \"ベルセルク\"\n            },\n            \"synonyms\": [\n                \"Berserk of Gluttony\"\n            ],\n            \"format\": \"MANGA\",\n            \"chapters\": 375,\n            \"volumes\": 41,\n            \"idMal\": 2,\n            \"isAdult\": true,\n            \"status\": \"REPEATING\",\n            \"score\": 100,\n            \"progress\": 120,\n            \"progressVolumes\": 12,\n            \"repeat\": 2,\n            \"priority\": 1,\n            \"private\": false,\n            \"hiddenFromStatusLists\": false,\n            \"customLists\": [\n                \"Dark\",\n                \"Favourites\"\n            ],\n            \"advancedScores\": {\n                \"Art\": 100,\n                \"Story\": 100\n            },\n            \"notes\": \"Struggle\",\n            \"startedAt\": \"2021\",\n            \"completedAt\": null,\n            \"createdAt\": \"2021-02-03T04:05:06+00:00\",\n            \"updatedAt\": \"2022-02-03T04:05:06+00:00\"\n        },\n        {\n            \"provider_manga_id\": \"8\",\n            \"title\": \"Plain\",\n            \"titles\": {\n                \"romaji\": null,\n                \"english\": null,\n                \"native\": null\n            },\n            \"synonyms\": [],\n            \"format\": null,\n            \"chapters\": null,\n            \"volumes\": null,\n            \"idMal\": null,\n            \"isAdult\": null,\n            \"status\": \"PAUSED\",\n            \"score\": 7.13,\n            \"progress\": 3,\n            \"progressVolumes\": 1,\n            \"repeat\": null,\n            \"priority\": null,\n            \"private\": null,\n            \"hiddenFromStatusLists\": null,\n            \"customLists\": [\n                \"Alpha\",\n                \"Zed\"\n            ],\n            \"advancedScores\": null,\n            \"notes\": null,\n            \"startedAt\": null,\n            \"completedAt\": null,\n            \"createdAt\": null,\n            \"updatedAt\": null\n        }\n    ]\n}"
+    }
+}

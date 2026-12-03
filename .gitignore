@@ -1,27 +1,26 @@
-/.phpunit.cache
+# Rust
+/target
+
+# Node and Vite
 /node_modules
+/.vite
+
+# Vite build output and dev server hot file
 /public/build
-/public/fonts-manifest.dev.json
 /public/hot
-/public/storage
-/storage/*.key
-/storage/pail
-/vendor
+
+# Vite SSR bundle
+/bootstrap/ssr
+
+# Local environment
 .env
-.env.backup
-.env.production
-.phpactor.json
-.phpunit.result.cache
-Homestead.json
-Homestead.yaml
-npm-debug.log
-yarn-error.log
-/auth.json
-/.fleet
-/.idea
-/.nova
-/.vscode
-/.zed
+/.cargo/config.local.toml
+build_image.sh
+docker_upload.sh
+.gitignore
+github_release.sh
+
+# AI agent and editor tooling
 /.agents
 /.amp
 /.claude
@@ -36,13 +35,4 @@ yarn-error.log
 /.pi
 /.playwright-cli
 /.mcp.json
-/AGENTS.md
-/CLAUDE.md
-/GEMINI.md
-/boost.json
-/opencode.json
-/opencode.jsonc
-
-/build_image.sh
-/docker_upload.sh
-/github_release.sh
+/skills-lock.json

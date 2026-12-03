@@ -6,7 +6,8 @@
 
 <p align="center">
   A self-hosted, read-only backup of your anime and manga lists.<br>
-  Made for <a href="https://anica.jp">Anica</a>, and it works with MyAnimeList and AniList too.
+  Made for <a href="https://anica.jp">Anica</a>, and it works with MyAnimeList and AniList too.<br><br>
+  Now in RUST. Fast, minimal container size and low memory usage.
 </p>
 
 ## About
@@ -44,6 +45,7 @@ services:
     image: ghcr.io/anikagami/anicpy:latest
     container_name: anicpy
     restart: unless-stopped
+    stop_grace_period: 30s
     environment:
       APP_URL: http://localhost:8000
     ports:
@@ -64,7 +66,7 @@ Set `APP_URL` to the address you open anicpy at.
       - /path/to/your/storage:/app/storage
 ```
 
-The `compose.yaml` in this repository does this with `/srv/anicpy/storage`. You can then delete the `volumes:` block at the bottom of the file, since it only declares the named volume. When the container starts, it makes the folder belong to its web server user (`www-data`, user ID 33), so you may need `sudo` to open the files from the host. [Your data](#your-data) describes what the folder holds.
+The `compose.yaml` in this repository does this with `/srv/anicpy/storage`. You can then delete the `volumes:` block at the bottom of the file, since it only declares the named volume. When the container starts, it makes the folder belong to its web server user (`anicpy`, user ID 33), so you may need `sudo` to open the files from the host. [Your data](#your-data) describes what the folder holds.
 
 **2. Start it and open [http://localhost:8000](http://localhost:8000):**
 
@@ -83,6 +85,8 @@ docker compose up -d
 
 Everything lives in the `/app/storage` volume: the SQLite database, your snapshots (in `lists/`), the logs, and `app.key`, which is generated on first start and encrypts the saved tokens and client secrets. Back up the whole volume. If `app.key` is lost, you have to connect your accounts again, but the snapshot files stay readable.
 
+HTTP access logs are in `storage/logs/access/current` inside the application directory, with up to three rotated 10 MiB files. The daily application logs are in `storage/logs/`.
+
 To keep the key out of the volume, set `APP_KEY` yourself. Generate one with `echo "base64:$(openssl rand -base64 32)"`.
 
 ### Updating
@@ -91,7 +95,7 @@ To keep the key out of the volume, set `APP_KEY` yourself. Generate one with `ec
 docker compose pull && docker compose up -d
 ```
 
-Database migrations run on start. To control when you update, use a version tag such as `:0.1.0` instead of `:latest`.
+Database migrations run on start. Use fresh storage for the Rust edition. The PHP edition has a different migration history. To control when you update, use a version tag such as `:0.2.0` instead of `:latest`.
 
 ### HTTPS
 
@@ -109,7 +113,7 @@ Set `TRUSTED_PROXIES` on the container:
 | `none` | Believe no one and ignore the headers. Use it when visitors reach the container directly, with no proxy in front. |
 | addresses or networks | Believe only these, separated by commas, such as `172.18.0.0/16,10.0.0.5`. Use it when a proxy sits in front and you know its address. |
 
-A blank value counts as not set, so it means `*`.
+An empty value also ignores forwarded headers.
 
 ```yaml
     environment:
@@ -129,21 +133,21 @@ anicpy has a single administrator account.
 **From the command line:**
 
 ```sh
-docker exec -it -u www-data anicpy with-contenv php artisan admin:provision
+docker exec -it -u anicpy anicpy with-contenv /app/anicpy admin:provision
 ```
 
 It asks for a name, an email address and a password, which you type twice. Pass `--name=` or `--email=` to skip those questions. It refuses to run once an administrator exists.
 
 A password needs at least 8 characters, with upper and lower case letters and a number.
 
-Run the commands in this section exactly as shown. `-it` lets them ask questions, `-u www-data` keeps the files in the volume writable by the web server, and `with-contenv` gives the command the container's environment, including the application key.
+Run the commands in this section exactly as shown. `-it` lets them ask questions, `-u anicpy` keeps the files in the volume writable by the web server, and `with-contenv` gives the command the container's environment, including the application key.
 
 ### Resetting a forgotten password
 
 anicpy does not send password reset emails. Set a new password from the command line instead:
 
 ```sh
-docker exec -it -u www-data anicpy with-contenv php artisan password:reset
+docker exec -it -u anicpy anicpy with-contenv /app/anicpy password:reset
 ```
 
 It shows which account it is changing, then asks for the new password twice, under the same rules as above. If there is more than one account, it asks for the email address of the one to change. You can pass it up front with `--email=`.
@@ -170,7 +174,7 @@ If you are unsure, these are the things to check:
 - Keep it on a private network, or behind a VPN or a reverse proxy that does its own authentication.
 - Leave the login on. See [Accounts](#accounts) before you use `ACCOUNT=false`.
 - Create the administrator from the command line before other people can reach the port. See [Accounts](#accounts).
-- Set `TRUSTED_PROXIES` to match your setup. The default trusts every sender. See [Trusted proxies](#trusted-proxies).
+- Set `TRUSTED_PROXIES` to match your setup. The default trusts every sender, so anything that can reach the container directly can forge forwarded headers. See [Trusted proxies](#trusted-proxies).
 - Use HTTPS unless you only reach anicpy over a network you trust. The container itself speaks plain HTTP. See [HTTPS](#https).
 - Protect the storage volume and its backups. Unless you set `APP_KEY` yourself, they hold the encryption key together with the encrypted tokens. See [Your data](#your-data).
 - Update the image now and then. See [Updating](#updating).
@@ -187,11 +191,31 @@ The MyAnimeList and AniList logos belong to their respective owners. They are on
 
 You are free to fork anicpy, but I would much rather you open a pull request. This project is mostly hands-off, with sporadic updates, so contributions are how it improves. Expect slow replies to issues and pull requests. Or reach out on anica.jp discord if you want to help with maintaining the container.
 
-To work on it you need PHP 8.4 and Node.js 22:
+To work on it you need Rust 1.99 or newer and Node.js 22.18 or newer (`engines` in `package.json` has the exact range). anicpy is built on Laravel for Rust, and the recommended way to run it is with the Laravel CLI. Install it by following the current Laravel for Rust installation guide.
+
+Then, in the project folder:
 
 ```sh
-composer setup   # installs dependencies, creates .env, migrates the database and builds the assets
-composer test    # runs Pint, PHPStan and the Pest test suite
+cp .env.example .env
+laravel key:generate   # puts an application key in .env
+laravel migrate        # creates the SQLite database
+npm ci                 # installs the frontend dependencies
+laravel dev            # runs the server, queue worker and Vite, and restarts them when you edit
 ```
 
-Please add or update tests for behavior changes, and make sure `composer test` passes before you open a pull request.
+Then open [http://localhost:8000](http://localhost:8000). `laravel dev` does not start the scheduler, so run `laravel schedule:work` in a second terminal when you work on scheduled backups.
+
+Without the Laravel CLI, `npm run dev` starts the same processes plus the scheduler, and `cargo run -- <command>` runs any command, such as `cargo run -- migrate`.
+
+Before you open a pull request, run everything CI runs:
+
+```sh
+cargo fmt --check
+cargo clippy --all-targets -- -D warnings
+cargo test
+npm run types:check
+npm run check
+npm run build
+```
+
+Please add or update tests for behavior changes, and make sure these pass.

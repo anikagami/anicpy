@@ -1,0 +1,6 @@
+#!/bin/sh
+# Store completed requests, drop successful health polls, and forward other web output to Docker.
+exec s6-setuidgid anicpy s6-log -b -- \
+    - '+laravel::request: [^ ]+ /' '-laravel::request: (GET|HEAD) /up 200 ' \
+    n3 s10485760 /app/storage/logs/access \
+    f '-laravel::request: (GET|HEAD) /up 200 ' 1

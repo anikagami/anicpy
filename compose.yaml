@@ -3,6 +3,7 @@ services:
     image: ghcr.io/anikagami/anicpy:latest
     container_name: anicpy
     restart: unless-stopped
+    stop_grace_period: 30s
     environment:
       APP_URL: ${APP_URL:-http://localhost:8000}
       # Which reverse proxies to believe about a visitor's address, scheme and host: * (the default), none, or addresses
