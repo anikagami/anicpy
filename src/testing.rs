@@ -27,9 +27,12 @@ fn isolated() -> ApplicationBuilder {
     crate::configure().for_testing(env!("CARGO_MANIFEST_DIR")).with_envs([
         ("APP_ENV", "testing"),
         ("APP_DEBUG", "true"),
+        ("APP_NAME", "anicpy"),
+        ("APP_URL", "http://localhost:8000"),
         ("BCRYPT_ROUNDS", "4"),
         ("BROADCAST_CONNECTION", "discard"),
         ("CACHE_STORE", "memory"),
+        ("DB_CONNECTION", "sqlite"),
         ("FEATURE_STORE", "memory"),
         ("INERTIA_SSR", "false"),
         ("MAIL_MAILER", "log"),
