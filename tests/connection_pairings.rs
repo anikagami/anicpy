@@ -118,6 +118,32 @@ async fn anica_that_cannot_be_reached_is_reported_without_a_session(app: Applica
 }
 
 #[laravel::test(app = app::testing::create_without_accounts)]
+async fn a_check_after_another_request_approved_still_names_the_account(app: Application) -> laravel::Result<()> {
+    app.travel_to(now());
+    let _queue = queue::fake();
+    let _http = client::fake()
+        .with("anica.jp/oauth2/device/code", grant())
+        .with("anica.jp/oauth2/token", tokens())
+        .with("api.anica.jp/v1/me", anica_account());
+
+    app.post("/connections/pairings").json(start("anica")).await;
+    let session = DeviceAuthorization::query().first().await?.unwrap();
+    let url = format!("/connections?pairing={}", session.id);
+
+    // The page's other poll asks only for the accounts, so its response never carries the pairing it approved.
+    app.travel(6.seconds());
+    app.get(&url).await;
+
+    app.get(&url)
+        .await
+        .assert_inertia()
+        .equals("pairing.state", "completed")
+        .equals("pairing.message", "Connected the Anica account ada.");
+
+    Ok(())
+}
+
+#[laravel::test(app = app::testing::create_without_accounts)]
 async fn the_anica_flow_completes_end_to_end(app: Application) -> laravel::Result<()> {
     app.travel_to(now());
     let _queue = queue::fake();

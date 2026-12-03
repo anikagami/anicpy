@@ -40,15 +40,7 @@ pub async fn pairing_view(id: i64) -> Result<PairingView, PairingError> {
     let name = Provider::Anica.name();
 
     let message = match progress.state {
-        DeviceAuthorizationState::Completed => progress.connection.as_ref().map(|connection| {
-            let verb = if progress.reconnected {
-                "Reconnected"
-            } else {
-                "Connected"
-            };
-
-            format!("{verb} the {name} account {}.", connection.username)
-        }),
+        DeviceAuthorizationState::Completed => connected_message(session.as_ref(), reconnecting.as_ref()),
         DeviceAuthorizationState::Denied => Some(format!("The connection was denied in {name}. {hint}")),
         DeviceAuthorizationState::Expired => Some(
             progress
@@ -81,4 +73,21 @@ pub async fn pairing_view(id: i64) -> Result<PairingView, PairingError> {
         reconnecting: reconnecting.map(|connection| connection.username),
         message,
     })
+}
+
+/// Built from what is stored, not from the request that completed the pairing: another request may have
+/// approved it, and the page asking now must still be told which account was connected.
+fn connected_message(session: Option<&DeviceAuthorization>, connection: Option<&Connection>) -> Option<String> {
+    let (session, connection) = session.zip(connection)?;
+    let verb = if connection.created_at < session.created_at {
+        "Reconnected"
+    } else {
+        "Connected"
+    };
+
+    Some(format!(
+        "{verb} the {} account {}.",
+        Provider::Anica.name(),
+        connection.username
+    ))
 }

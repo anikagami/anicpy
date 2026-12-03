@@ -74,7 +74,7 @@ pub async fn save_paired_connection(
         store_credential(provider, &connection, credentials).await?;
 
         if let Some(id) = device_session {
-            complete_device_session(id).await?;
+            complete_device_session(id, connection.id).await?;
         }
 
         ConnectionPaired {
@@ -142,9 +142,12 @@ async fn store_credential(
     Ok(())
 }
 
-async fn complete_device_session(id: i64) -> laravel::Result<()> {
+/// The account is recorded on the session so that any later check can say which one was connected, not only
+/// the request that happened to complete it.
+async fn complete_device_session(id: i64, connection_id: i64) -> laravel::Result<()> {
     update!(DeviceAuthorization::query().filter(DeviceAuthorization::id.eq(id)) {
         state: DeviceAuthorizationState::Completed,
+        connection_id: Some(connection_id),
         next_poll_at: None::<Timestamp>,
     })
     .await?;
